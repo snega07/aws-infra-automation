@@ -65,3 +65,10 @@ data sources
 state file
 AWS provided soures
 create our own data source to get existing resources details
+
+
+___________________________________________________________
+
+git rm -r --cached filename
+git reset --soft branch-name, hard, mixed
+git rebase
