@@ -1,23 +1,67 @@
-variable "tag" {
-  type = map(string)
-  description = "Tags for the resources"
-}
-#10.1.0.0/16
 variable "vpc_cidr" {
+  description = "The CIDR block for the VPC"
   type        = string
+}
+
+variable "project" {
+  description = "The project name"
+  type        = string  
+}
+
+variable "environment" {
+  description = "The environment name"
+  type        = string
+}
+
+variable "vpc_cidr" {
   description = "CIDR block for the VPC"
+  type        = string
+  default     = "10.0.0.0/16"
+}
+
+variable "environment" {
+  description = "Environment name (e.g., dev, staging, prod)"
+  type        = string
+}
+
+variable "project" {
+  description = "Project name"
+  type        = string
+}
+
+variable "availability_zones" {
+  description = "List of availability zones"
+  type        = list(string)
 }
 
 variable "public_subnet_cidrs" {
+  description = "CIDR blocks for public subnets"
   type        = list(string)
-  description = "List of CIDR blocks for public subnets"
-}
-variable "private_subnet_cidrs" {
-  type        = list(string)
-  description = "List of CIDR blocks for private subnets"
 }
 
-variable "ec2_key_name" {
-  type        = string
-  description = "Name of the EC2 key pair for SSH access"
+variable "frontend_subnet_cidrs" {
+  description = "CIDR blocks for frontend private subnets"
+  type        = list(string)
+}
+
+variable "backend_subnet_cidrs" {
+  description = "CIDR blocks for backend private subnets"
+  type        = list(string)
+}
+
+variable "database_subnet_cidrs" {
+  description = "CIDR blocks for database isolated subnets"
+  type        = list(string)
+}
+
+variable "enable_nat_gateway" {
+  description = "Enable NAT Gateway for private subnets"
+  type        = bool
+  default     = true
+}
+
+variable "single_nat_gateway" {
+  description = "Use a single NAT Gateway for all private subnets (cost optimization)"
+  type        = bool
+  default     = false
 }
