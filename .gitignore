@@ -1,3 +1,16 @@
-.terraform
+# Terraform
+.terraform/
 *.tfstate
-*.tfstate.*
+*.tfstate.backup
+.terraform.lock.hcl
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+crash.log
+**/.terraform/
+
+.DS_Store
+Thumbs.db

@@ -30,7 +30,7 @@ output "database_subnet_ids" {
 
 output "nat_gateway_ips" {
   description = "Elastic IPs of NAT Gateways"
-  value       = aws_eip.nat_eip[*].public_ip
+  value       = aws_eip.nat[*].public_ip
 }
 
 output "internet_gateway_id" {

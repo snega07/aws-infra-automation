@@ -8,15 +8,10 @@ variable "project" {
   type        = string
 }
 
-variable "vpc_id" {
-  description = "VPC ID where security groups will be created"
-  type        = string
-}
-
-variable "allowed_ssh_cidrs" {
-  description = "List of CIDR blocks allowed to SSH to bastion host"
+variable "secrets_arns" {
+  description = "List of Secrets Manager ARNs that EC2 instances can access"
   type        = list(string)
-  default     = ["0.0.0.0/0"]
+  default     = ["*"]
 }
 
 variable "tags" {
